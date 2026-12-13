@@ -74,7 +74,7 @@ def notify(paper):
 def create_app(db_url=None):
     app = Flask(__name__)
     url = db_url or os.getenv("DATABASE_URL", "sqlite:///konf.db")
-    app.config["SQLALCHEMY_DATABASE_URI"] = url.replace("postgres://", "postgresql://", 1)
+    app.config["SQLALCHEMY_DATABASE_URI"] = url.replace("postgres://", "postgresql://", 1).replace("postgresql://", "postgresql+psycopg2://", 1)
     app.secret_key = os.getenv("SECRET_KEY") or secrets.token_hex()
     db.init_app(app)
 
