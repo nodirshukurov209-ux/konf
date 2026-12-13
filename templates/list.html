@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block body %}
+<h2>{{title}}</h2>
+<form><input name="q" value="{{q}}" placeholder="Qidirish"> <button>Qidirish</button>
+<a href="/{{section}}/new">Yangi qo'shish</a></form>
+<div class="wrap"><table><tr>{% for n,l,k in fields %}<th>{{l}}</th>{% endfor %}<th></th></tr>
+{% for i in items %}<tr>
+{% for n,l,k in fields %}<td>{{ i.author if n=="author_id" else i.paper if n=="paper_id" else i|attr(n) }}</td>{% endfor %}
+<td><a href="/{{section}}/{{i.id}}">Tahrirlash</a>
+<form class="in" method="post" action="/{{section}}/{{i.id}}/delete" onsubmit="return confirm('O\'chirilsinmi?')">
+<input type="hidden" name="csrf" value="{{session.csrf}}"><button>O'chirish</button></form></td></tr>
+{% else %}<tr><td colspan="9">Yozuv topilmadi. "Yangi qo'shish" orqali kiriting.</td></tr>{% endfor %}
+</table></div>{% endblock %}

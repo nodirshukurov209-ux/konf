@@ -1,0 +1,13 @@
+<!doctype html><html lang="uz"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Konferensiya maqolalari</title>
+<style>
+body{font:16px/1.5 Georgia,serif;max-width:56rem;margin:auto;padding:1rem;color:#1d2440;background:#f7f8fc}
+header{border-bottom:4px solid #35469c;margin-bottom:1rem}a{color:#35469c}nav a{margin-right:1rem}
+table{width:100%;border-collapse:collapse;background:#fff}td,th{padding:.5rem;border-bottom:1px solid #d5d9ea;text-align:left}
+input,select,textarea,button{font:inherit;padding:.4rem}label{display:block;margin:.7rem 0}
+label>*{display:block;width:100%;box-sizing:border-box}form.in{display:inline}.msg{background:#fff1c2;padding:.5rem}.wrap{overflow-x:auto}
+</style>
+<header><h1>Konferensiyaga maqola qabul qilish</h1><nav>
+<a href="/papers">Maqolalar</a><a href="/authors">Mualliflar</a><a href="/reviews">Taqrizlar</a></nav></header>
+{% for m in get_flashed_messages() %}<p class="msg">{{m}}</p>{% endfor %}
+{% block body %}{% endblock %}

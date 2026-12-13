@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}
+<h2>{{title}}: {{ "tahrirlash" if id else "yangi" }}</h2>
+<form method="post"><input type="hidden" name="csrf" value="{{session.csrf}}">
+{% for n,l,k in fields %}<label>{{l}}
+{% set v = values.get(n, "") %}
+{% if k=="area" %}<textarea name="{{n}}" rows="5" required>{{v}}</textarea>
+{% elif n in options %}<select name="{{n}}" required>{% for o in options[n] %}<option value="{{o.id}}" {{"selected" if o.id|string==v|string}}>{{o}}</option>{% endfor %}</select>
+{% elif k is not string %}<select name="{{n}}">{% for o in k %}<option {{"selected" if o==v}}>{{o}}</option>{% endfor %}</select>
+{% else %}<input name="{{n}}" type="{{k}}" value="{{v}}" required {% if k=="number" %}min="1" max="5"{% endif %}>{% endif %}
+</label>{% endfor %}<button>Saqlash</button></form>{% endblock %}
