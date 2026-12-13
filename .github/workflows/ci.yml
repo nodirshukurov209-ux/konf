@@ -1,0 +1,25 @@
+name: CI/CD
+on: [push]
+jobs:
+  test-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+      - run: docker build -t konf-web . && docker build -t konf-notify notify_service
+  deploy:
+    needs: test-build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          WEB: ${{ secrets.RENDER_WEB_HOOK }}
+          NOTIFY: ${{ secrets.RENDER_NOTIFY_HOOK }}
+        run: |
+          if [ -z "$WEB" ] || [ -z "$NOTIFY" ]; then echo "Deploy hook hali sozlanmagan"; exit 0; fi
+          curl -fsS -X POST "$NOTIFY"
+          curl -fsS -X POST "$WEB"
